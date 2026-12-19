@@ -35,11 +35,11 @@ jobs:
               cp -f "$SUBDIR"/build.gradle "$SUBDIR"/settings.gradle "$SUBDIR"/gradle.properties .
             fi
           fi
-          if [ ! -d "src/main/java" ]; then
-            echo "ERROR: Папка src/main/java не найдена!"
-            ls -la
-            exit 1
-          fi
+
+      - name: Patch sound names
+        run: |
+          sed -i 's/SoundEvents\.CRIMSON_ROOTS_BREAK/SoundEvents.NETHER_WART_BREAK/g' src/main/java/com/silenthillf/entity/FloralMarionetteEntity.java
+          sed -i 's/SoundEvents\.BELL_USE/SoundEvents.BELL_BLOCK/g' src/main/java/com/silenthillf/world/ModDimensions.java
 
       - name: Set up JDK 21 (Temurin)
         uses: actions/setup-java@v4
